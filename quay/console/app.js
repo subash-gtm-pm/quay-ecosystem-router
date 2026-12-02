@@ -421,13 +421,11 @@ async function act(signalId, action) {
     const result = await postJson(`/api/signals/${signalId}/${path}`, body);
     toast(result.message || "Updated");
     state.selectedId = signalId;
-    await load();
   } catch (error) {
-    state.busy = false;
     toast(error.message);
-    render();
   } finally {
     state.busy = false;
+    await load();
   }
 }
 
