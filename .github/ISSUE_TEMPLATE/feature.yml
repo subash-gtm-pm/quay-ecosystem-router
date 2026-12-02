@@ -1,0 +1,26 @@
+name: Feature
+description: A change to routing, scoring, or a Slack surface
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The job to be done
+      description: Who is blocked, and what they do today without this.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What Quay should do. Mention if scoring rules, Slack payloads, or the demo metrics would change.
+    validations:
+      required: true
+  - type: textarea
+    id: not
+    attributes:
+      label: Out of scope
+      description: What this change should not pull in.
+    validations:
+      required: false

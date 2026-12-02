@@ -1,0 +1,64 @@
+display_information:
+  name: Quay
+  description: Route integration and marketplace demand to the account owner.
+  background_color: "#172421"
+  long_description: >
+    Quay captures feature and integration requests from a slash command, a modal,
+    mentions, and Slack Connect channels. It scores each request against account
+    ARR, plan tier, renewal timing, and the capability being asked for, then
+    routes high-value expansion signals to the account owner.
+
+features:
+  app_home:
+    home_tab_enabled: true
+    messages_tab_enabled: false
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: Quay
+    always_online: true
+  shortcuts:
+    - name: Request a feature
+      type: global
+      callback_id: request_feature_shortcut
+      description: Capture a structured feature or integration request
+    - name: Route as expansion signal
+      type: message
+      callback_id: route_message_shortcut
+      description: Score this message and route it when it is expansion demand
+  slash_commands:
+    - command: /request-feature
+      url: https://example.com/slack/commands
+      description: Capture a feature or integration request
+      usage_hint: "[what is blocked]"
+      should_escape: false
+
+oauth_config:
+  redirect_urls:
+    - https://example.com/slack/oauth/callback
+  scopes:
+    bot:
+      - commands
+      - chat:write
+      - users:read
+      - users:read.email
+      - app_mentions:read
+      - channels:history
+      - groups:history
+      - im:history
+      - mpim:history
+      - team:read
+
+settings:
+  event_subscriptions:
+    request_url: https://example.com/slack/events
+    bot_events:
+      - app_mention
+      - message.channels
+      - message.groups
+      - app_home_opened
+  interactivity:
+    is_enabled: true
+    request_url: https://example.com/slack/interactions
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

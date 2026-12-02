@@ -1,0 +1,117 @@
+{
+  "as_of": "2026-12-02",
+  "clock": "2026-12-02T15:00:00Z",
+  "synthetic": true,
+  "non_synthetic_accounts": 0,
+  "accounts": 18,
+  "requests_captured": 22,
+  "noise_ignored": 1,
+  "deduped": 1,
+  "cooldown_suppressed": 1,
+  "logged_only": 4,
+  "queued": 4,
+  "routed": 11,
+  "escalated": 1,
+  "claimed": 1,
+  "opportunities_created": 3,
+  "snoozed": 1,
+  "arr_routed_usd": 4704000,
+  "opportunity_amount_usd": 383400,
+  "replays_ignored": 1,
+  "backlog_capabilities": 12,
+  "top_capability": "Snowflake connector",
+  "top_capability_key": "snowflake_connector",
+  "top_capability_arr_usd": 1200000,
+  "top_capability_requests": 1,
+  "slack_cards_queued": 39,
+  "webhook_deliveries": 20,
+  "demand": [
+    {
+      "key": "snowflake_connector",
+      "label": "Snowflake connector",
+      "requests": 1,
+      "accounts": 1,
+      "arr_usd": 1200000
+    },
+    {
+      "key": "api",
+      "label": "API access",
+      "requests": 3,
+      "accounts": 3,
+      "arr_usd": 1095000
+    },
+    {
+      "key": "sso",
+      "label": "SSO / SAML",
+      "requests": 4,
+      "accounts": 4,
+      "arr_usd": 1019000
+    },
+    {
+      "key": "salesforce_connector",
+      "label": "Salesforce connector",
+      "requests": 1,
+      "accounts": 1,
+      "arr_usd": 920000
+    },
+    {
+      "key": "workday_connector",
+      "label": "Workday connector",
+      "requests": 1,
+      "accounts": 1,
+      "arr_usd": 730000
+    },
+    {
+      "key": "data_residency",
+      "label": "Data residency",
+      "requests": 2,
+      "accounts": 1,
+      "arr_usd": 640000
+    },
+    {
+      "key": "audit_log",
+      "label": "Audit log / SIEM",
+      "requests": 1,
+      "accounts": 1,
+      "arr_usd": 560000
+    },
+    {
+      "key": "hubspot_connector",
+      "label": "HubSpot connector",
+      "requests": 1,
+      "accounts": 1,
+      "arr_usd": 310000
+    },
+    {
+      "key": "scim",
+      "label": "SCIM provisioning",
+      "requests": 1,
+      "accounts": 1,
+      "arr_usd": 275000
+    },
+    {
+      "key": "product_request",
+      "label": "Product request",
+      "requests": 3,
+      "accounts": 3,
+      "arr_usd": 164000
+    },
+    {
+      "key": "marketplace",
+      "label": "Marketplace listing",
+      "requests": 1,
+      "accounts": 1,
+      "arr_usd": 150000
+    },
+    {
+      "key": "integration_general",
+      "label": "Integration",
+      "requests": 1,
+      "accounts": 1,
+      "arr_usd": 41000
+    }
+  ],
+  "median_commercial_score": 75.0,
+  "processing_p50_ms": 2.909,
+  "processing_p95_ms": 4.494
+}

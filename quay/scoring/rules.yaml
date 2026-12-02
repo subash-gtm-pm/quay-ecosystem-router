@@ -1,0 +1,65 @@
+version: 1
+max_score: 100
+thresholds:
+  route: 60
+  queue: 35
+dedup_hours: 24
+cooldown_hours: 72
+escalation_minutes: 30
+copy_csm_within_days: 90
+# Highest matching band wins. These are not stacked.
+seat_minimums:
+  seats_500: 500
+  seats_200: 200
+  seats_50: 50
+arr_minimums:
+  arr_500k: 500000
+  arr_250k: 250000
+  arr_100k: 100000
+renewal_bands:
+  - code: renewal_within_30
+    max_days: 30
+  - code: renewal_within_60
+    max_days: 60
+  - code: renewal_within_90
+    max_days: 90
+expansion_estimate:
+  base_fraction: 0.08
+  capability_fraction: 0.12
+  blocker_fraction: 0.15
+  blocker_and_capability_fraction: 0.18
+  seat_fallback_usd: 900
+enterprise_capabilities:
+  - sso
+  - scim
+  - enterprise_connector
+  - data_residency
+  - audit_log
+points:
+  tier_enterprise: 25
+  tier_growth: 12
+  tier_starter: 4
+  renewal_overdue: 22
+  renewal_within_30: 20
+  renewal_within_60: 14
+  renewal_within_90: 8
+  rollout_blocker: 16
+  urgency_blocker: 12
+  urgency_high: 8
+  urgency_medium: 3
+  seats_500: 16
+  seats_200: 12
+  seats_50: 6
+  capability_sso: 14
+  capability_scim: 14
+  capability_api: 10
+  capability_enterprise_connector: 16
+  capability_marketplace: 8
+  capability_audit_log: 8
+  capability_data_residency: 10
+  arr_500k: 18
+  arr_250k: 12
+  arr_100k: 6
+  multi_team: 10
+  shared_channel: 6
+  account_unmapped: 0

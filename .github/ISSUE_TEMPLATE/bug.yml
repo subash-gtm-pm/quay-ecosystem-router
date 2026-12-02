@@ -1,0 +1,27 @@
+name: Bug
+description: Something in Quay behaved wrong
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw. Say whether the data was the synthetic demo.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Commands, the signal id, and whether Slack was offline or live.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Python version, SQLite or Postgres, and the CRM and Slack modes from GET /health. Do not paste tokens.
+    validations:
+      required: true

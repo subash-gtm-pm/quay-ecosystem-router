@@ -1,0 +1,28 @@
+services:
+  quay:
+    build: .
+    ports:
+      - "8741:8741"
+    environment:
+      DATABASE_URL: sqlite:////data/quay.db
+      QUAY_AS_OF: "2026-12-02"
+      QUAY_SYNTHETIC_ONLY: "true"
+      CRM_PROVIDER: mock
+      BACKLOG_PROVIDER: mock
+      SLACK_SIGNING_SECRET: demo-signing-secret
+      PUBLIC_BASE_URL: http://127.0.0.1:8741
+    volumes:
+      - quaydata:/data
+
+  postgres:
+    image: postgres:16
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: quay
+      POSTGRES_PASSWORD: quay
+      POSTGRES_DB: quay
+    ports:
+      - "54329:5432"
+
+volumes:
+  quaydata:
