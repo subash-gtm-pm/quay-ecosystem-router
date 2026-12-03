@@ -2,7 +2,7 @@
 
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688)
-![CI](https://img.shields.io/badge/CI-ruff%20%7C%20pytest-3FB950)
+![CI](https://github.com/subash-gtm-pm/quay-ecosystem-router/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
 Quay is an ecosystem integration lead router. It captures feature and integration requests from Slack, scores them against the account that asked, and puts the ones that can move revenue on the account owner’s desk before the renewal window closes.
