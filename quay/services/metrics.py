@@ -20,6 +20,11 @@ from quay.models import (
 
 
 def demand_rollup(session: Session) -> list[dict[str, object]]:
+    """ARR-weighted demand. Sum distinct accounts, not demand-link rows.
+
+    Two requests from one account must not double that account's ARR. Request count still
+    rises, which is why SSO can have more requests than Snowflake and less ARR.
+    """
     links = session.query(DemandLink).all()
     accounts = {row.id: row for row in session.query(Account).all()}
     grouped: dict[str, list[DemandLink]] = {}

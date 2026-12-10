@@ -1,5 +1,7 @@
 # Architecture
 
+The README is the walkthrough: plain-English summary, file-by-file data flow, synthetic data, and the measured funnel. This page is the operator view of the same design. Decision notes are in [decisions.md](decisions.md). The numbers in the README are the ones in `docs/demo-metrics.json`.
+
 Quay is a single FastAPI process. Slack, the operator console, scoring, and the CRM projection share one database transaction per request.
 
 ## Boundaries

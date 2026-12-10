@@ -1,4 +1,9 @@
-"""Pure routing decision: deduplicate, cool down, or page."""
+"""Pure routing decision: deduplicate, cool down, or page.
+
+Dedup and cooldown are separate on purpose. Dedup is the same ask repeated inside a day and must not
+inflate product demand. Cooldown is a later ask for a capability we already paged, so the owner is
+not pinged again while product still records the demand.
+"""
 
 from __future__ import annotations
 
@@ -40,6 +45,7 @@ def make_dedup_key(
     capabilities: list[str],
     category: str | None,
 ) -> str:
+    # Sort capabilities so "SSO and API" and "API and SSO" collapse to one key.
     who = account_key or (f"domain:{domain}" if domain else "unmapped")
     caps = ",".join(sorted(capabilities)) if capabilities else (category or "general")
     return f"{who}|{caps}|{category or 'none'}"
@@ -62,6 +68,8 @@ def decide(
     now: datetime,
     rules: Rules,
 ) -> Decision:
+    # Dedup is checked before cooldown. Inside 24 hours the repeat is the same request.
+    # After that window, a hot capability still suppresses a new page for cooldown_hours.
     cutoff = now - timedelta(hours=rules.dedup_hours)
     for prior in priors:
         if (

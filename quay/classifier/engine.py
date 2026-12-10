@@ -180,7 +180,11 @@ def classify(
     capability_text: str | None = None,
     llm: LLMEnricher | None = None,
 ) -> Classification:
-    """Classify a request. An LLM may add capabilities. It cannot lower urgency or drop a blocker."""
+    """Classify a request. An LLM may add capabilities. It cannot lower urgency or drop a blocker.
+
+    Urgency stays with the rules because a model that downgrades a rollout blocker would hide
+    the expansion signal the router exists to catch. Unknown model labels are ignored.
+    """
     cleaned = clean_slack_text(text)
     haystack = f"{cleaned} {capability_text or ''}".strip()
     folded = haystack.lower()

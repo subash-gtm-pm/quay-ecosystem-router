@@ -1,4 +1,8 @@
-"""Turn a draft into a scored signal, then dedup, cool down, or page."""
+"""Turn a draft into a scored signal, then dedup, cool down, or page.
+
+This is the only writer of a new signal. Slack, the console, and the demo all call it so
+idempotency and scoring cannot drift between entry points.
+"""
 
 from __future__ import annotations
 
@@ -55,6 +59,12 @@ def resolve_account(
     email: str | None,
     domain_hint: str | None,
 ) -> tuple[Account | None, str | None]:
+    """Match a workspace before an email domain.
+
+    Team id wins because a Slack Connect message can carry the customer's team on the event
+    and the vendor's team on the payload. Falling through to email covers an internal user
+    filing on behalf of an account by domain.
+    """
     if team_id:
         matched = session.query(Account).filter_by(slack_team_id=team_id).one_or_none()
         if matched is not None:
@@ -76,6 +86,7 @@ class IntakeService:
     def ingest(self, session: Session, draft: Draft) -> IntakeOutcome:
         started = time.perf_counter()
         now = self.settings.clock()
+        # Slack retries the same event_id. Returning the original row is the idempotent path.
         if draft.external_event_id:
             existing = (
                 session.query(Signal).filter_by(external_event_id=draft.external_event_id).one_or_none()
@@ -295,6 +306,8 @@ class IntakeService:
                 session.flush()
             return signal, True
         except IntegrityError:
+            # A concurrent retry can pass the lookup above and still hit the unique key.
+            # The savepoint rolls back only the insert, so the caller's transaction stays usable.
             if not signal.external_event_id:
                 raise
             existing = session.query(Signal).filter_by(external_event_id=signal.external_event_id).one()

@@ -1,3 +1,5 @@
+"""Classifier behavior: noise, features, blockers, and the LLM allow-list."""
+
 from __future__ import annotations
 
 from quay.classifier.engine import classify

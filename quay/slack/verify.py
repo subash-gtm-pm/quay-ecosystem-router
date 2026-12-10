@@ -20,6 +20,12 @@ def verify_signature(
     skew_seconds: int = 300,
     now: float | None = None,
 ) -> None:
+    """Reject a Slack request whose signature or timestamp does not match.
+
+    The base string uses the raw body. Re-encoding form fields would change the HMAC.
+    compare_digest avoids a short-circuit that would leak how much of the signature matched.
+    The skew window is Slack's five minutes, so a captured request cannot be replayed later.
+    """
     if not timestamp or not signature:
         raise SignatureError("missing signature headers")
     try:

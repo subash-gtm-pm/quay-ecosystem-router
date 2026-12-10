@@ -1,3 +1,5 @@
+"""Scoring bands, the 100-point cap, and the illustrative expansion fraction."""
+
 from __future__ import annotations
 
 from datetime import date

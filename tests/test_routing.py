@@ -1,3 +1,5 @@
+"""Routing decisions without a database: dedup, cooldown, and who gets paged."""
+
 from __future__ import annotations
 
 from datetime import datetime, timedelta

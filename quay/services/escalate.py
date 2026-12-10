@@ -1,4 +1,8 @@
-"""Escalate routed signals that nobody claimed before the configured window."""
+"""Escalate routed signals that nobody claimed before the configured window.
+
+Only status=routed is eligible. Queued items were never paged to an owner, and claimed or
+snoozed items are already being handled. The demo window is 30 minutes so one seeded row escalates.
+"""
 
 from __future__ import annotations
 

@@ -1,3 +1,5 @@
+"""Slack signature checks: valid, missing, forged, and stale timestamps."""
+
 from __future__ import annotations
 
 import json

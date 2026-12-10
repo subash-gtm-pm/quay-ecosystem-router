@@ -1,3 +1,5 @@
+"""The offline demo funnel. Business counts are locked. Latency is only bounded."""
+
 from __future__ import annotations
 
 import json

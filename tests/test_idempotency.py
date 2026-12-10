@@ -1,3 +1,5 @@
+"""Same event id, dedup inside a day, cooldown after that, and one opportunity per signal."""
+
 from __future__ import annotations
 
 from datetime import timedelta

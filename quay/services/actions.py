@@ -33,6 +33,7 @@ class ActionService:
 
     def claim(self, session: Session, signal_id: str, actor: str) -> tuple[Signal, bool]:
         signal = self._get(session, signal_id)
+        # A second claim must not write another audit row or steal the first owner.
         if signal.claimed_by:
             return signal, True
         now = self.settings.clock()

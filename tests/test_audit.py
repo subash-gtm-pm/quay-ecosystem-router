@@ -1,3 +1,5 @@
+"""The audit table rejects updates and deletes, and the migration matches the ORM."""
+
 from __future__ import annotations
 
 import pytest

@@ -1,4 +1,8 @@
-"""Load YAML scoring rules and turn a request plus an account into a capped score."""
+"""Load YAML scoring rules and turn a request plus an account into a capped score.
+
+Point values live only in rules.yaml so a seller can change a weight without a code change.
+ARR, seats, and renewal each contribute one band. Stacking every band would count the same fact twice.
+"""
 
 from __future__ import annotations
 
@@ -64,6 +68,7 @@ def load_rules(path: Path | None = None) -> Rules:
 
 
 def _band_code(value: int, minimums: dict[str, int]) -> str | None:
+    # Highest matching minimum wins. A $480k account must not also collect the $100k points.
     for code, minimum in sorted(minimums.items(), key=lambda item: item[1], reverse=True):
         if value >= minimum:
             return code
@@ -91,7 +96,11 @@ def score_request(
     as_of: date,
     rules: Rules,
 ) -> ScoreResult:
-    """Score one request. Point values come only from the YAML rules."""
+    """Score one request from the YAML points only.
+
+    The total is capped so a large enterprise ask cannot outrun the scale the thresholds were written for.
+    The uncapped total is kept as score_capped, with zero points, so the card can show the cut.
+    """
     reasons: list[dict[str, Any]] = []
     total = 0
 
@@ -147,7 +156,11 @@ def estimate_expansion_usd(
     capabilities: list[str],
     rules: Rules,
 ) -> int:
-    """Illustrative expansion dollars. A planning figure, not a forecast or a quote."""
+    """Illustrative expansion dollars. A planning fraction of ARR, not a forecast or a quote.
+
+    The highest matching fraction wins. A blocker on an enterprise capability uses the top fraction
+    so the card does not add the blocker fraction on top of the capability fraction.
+    """
     enterprise = bool(set(capabilities) & rules.enterprise_capabilities)
     if arr:
         fraction = float(rules.expansion["base_fraction"])

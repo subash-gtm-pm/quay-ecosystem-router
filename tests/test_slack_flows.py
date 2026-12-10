@@ -1,3 +1,5 @@
+"""Slack command, modal, event, shortcut, and App Home flows against the synthetic catalog."""
+
 from __future__ import annotations
 
 import json
