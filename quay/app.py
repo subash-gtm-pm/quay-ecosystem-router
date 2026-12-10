@@ -172,6 +172,10 @@ def create_app() -> FastAPI:
             "before the renewal window closes."
         ),
         lifespan=lifespan,
+        # Built-in telemetry is off. FastAPI 0.165 passes positional arguments to
+        # OpenTelemetry get_logger, which 1.46 rejects. The dependency pin is the
+        # other half of that guard.
+        telemetry={"tracing": False, "metrics": False, "logs": False},
     )
 
     @app.get("/health")

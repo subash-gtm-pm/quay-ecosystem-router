@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Pin `opentelemetry-api` to `>=1.44,<1.46` and turn off FastAPI’s built-in telemetry. FastAPI 0.165 calls `get_logger` positionally, and OpenTelemetry 1.46 made those arguments keyword-only.
+
 ## 0.1.0
 
 First public build of Quay, an ecosystem integration lead router.
